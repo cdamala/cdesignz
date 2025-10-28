@@ -1,0 +1,3398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Journals - OASK Publishers</title>
+  
+  <!-- Bootstrap 5.3.3 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  
+<style>
+    :root {
+      /* OASK Brand Colors */
+      --primary-blue: #16265e;
+      --secondary-orange: #ff6600;
+      --dark-blue: #003d7a;
+      --light-blue: #e6f2ff;
+      --accent-green: #00cc66;
+      --text-dark: #2d2d2d;
+      --text-light: #6c757d;
+      --white: #ffffff;
+      --gray-bg: #f8f9fa;
+      --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
+      --shadow-md: 0 4px 16px rgba(0,0,0,0.12);
+      --shadow-lg: 0 8px 32px rgba(0,0,0,0.16);
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text-dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+    }
+    
+    /* ==================== TOP BAR ==================== */
+    
+    .top-bar {
+      background: var(--dark-blue);
+      color: var(--white);
+      padding: 0.5rem 0;
+      font-size: 0.875rem;
+    }
+    
+    .top-bar a {
+      color: var(--white);
+      text-decoration: none;
+      margin: 0 0.75rem;
+      transition: opacity 0.3s ease;
+    }
+    
+    .top-bar a:hover {
+      opacity: 0.8;
+    }
+    
+    /* ==================== HEADER WITH DROPDOWN ==================== */
+    
+    .main-header {
+      background: var(--white);
+      box-shadow: var(--shadow-sm);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      transition: all 0.3s ease;
+    }
+    
+    .main-header.scrolled {
+      box-shadow: var(--shadow-md);
+    }
+    
+    .navbar-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--primary-blue) !important;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    .navbar-brand img {
+      height: 50px;
+      width: auto;
+    }
+    
+    .navbar-brand:hover {
+      color: var(--dark-blue) !important;
+    }
+    
+    .nav-link {
+      color: var(--text-dark) !important;
+      font-weight: 500;
+      padding: 0.5rem 1rem !important;
+      position: relative;
+      transition: color 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+    
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 2px;
+      background: var(--primary-blue);
+      transition: width 0.3s ease;
+    }
+    
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 80%;
+    }
+    
+    .nav-link:hover {
+      color: var(--primary-blue) !important;
+    }
+    
+    /* Dropdown arrow */
+    .dropdown-toggle::after {
+      display: inline-block;
+      margin-left: 0.3em;
+      vertical-align: 0.1em;
+      content: "";
+      border-top: 0.35em solid;
+      border-right: 0.35em solid transparent;
+      border-bottom: 0;
+      border-left: 0.35em solid transparent;
+      transition: transform 0.3s ease;
+    }
+    
+    .dropdown-toggle[aria-expanded="true"]::after {
+      transform: rotate(180deg);
+    }
+    
+    /* Dropdown Menu Styling */
+    .dropdown-menu {
+      border: none;
+      box-shadow: var(--shadow-md);
+      border-radius: 12px;
+      padding: 1rem;
+      margin-top: 0.5rem;
+      min-width: 280px;
+      animation: fadeInDown 0.3s ease;
+    }
+    
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .dropdown-item {
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    
+    .dropdown-item i {
+      font-size: 1.25rem;
+      color: var(--primary-blue);
+      width: 30px;
+      text-align: center;
+    }
+    
+    .dropdown-item:hover {
+      background: var(--light-blue);
+      color: var(--dark-blue);
+      transform: translateX(5px);
+    }
+    
+    .dropdown-divider {
+      margin: 0.5rem 0;
+      border-color: #e0e0e0;
+    }
+    
+    .dropdown-header {
+      color: var(--primary-blue);
+      font-weight: 700;
+      font-size: 0.875rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 0.5rem 1rem;
+    }
+    
+    .btn-submit {
+      background: var(--secondary-orange);
+      color: var(--white);
+      border: none;
+      padding: 0.625rem 1.5rem;
+      border-radius: 50px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .btn-submit:hover {
+      background: #e55a00;
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      color: var(--white);
+    }
+    
+    /* ==================== HERO CAROUSEL (Enhanced for all devices) ==================== */
+    
+    .hero-carousel {
+      position: relative;
+    }
+    
+    .carousel-item {
+      height: 700px;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .carousel-item::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(to right, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.3) 100%);
+      z-index: 1;
+    }
+    
+    .carousel-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    
+    .carousel-caption {
+      z-index: 2;
+      text-align: left;
+      left: 8%;
+      right: 8%;
+      bottom: 35%;
+      transform: translateY(0);
+    }
+    
+    .carousel-caption h1 {
+      font-size: clamp(2rem, 5vw, 4rem);
+      font-weight: 800;
+      margin-bottom: 1.5rem;
+      text-shadow: 3px 3px 10px rgba(0,0,0,0.7);
+      animation: fadeInUp 1s ease-out;
+      line-height: 1.2;
+    }
+    
+    .carousel-caption p {
+      font-size: clamp(1rem, 2vw, 1.5rem);
+      margin-bottom: 2rem;
+      max-width: 700px;
+      text-shadow: 2px 2px 6px rgba(0,0,0,0.7);
+      animation: fadeInUp 1.2s ease-out;
+      line-height: 1.6;
+    }
+    
+    .carousel-caption .btn {
+      animation: fadeInUp 1.4s ease-out;
+    }
+    
+    .btn-hero-primary {
+      background: var(--secondary-orange);
+      color: var(--white);
+      padding: 1.125rem 3rem;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1.125rem;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+      border: 3px solid var(--secondary-orange);
+      box-shadow: 0 6px 20px rgba(255,102,0,0.4);
+    }
+    
+    .btn-hero-primary:hover {
+      background: transparent;
+      color: var(--white);
+      border-color: var(--white);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(255,255,255,0.3);
+    }
+    
+    .btn-hero-outline {
+      background: transparent;
+      color: var(--white);
+      padding: 1.125rem 3rem;
+      border: 3px solid var(--white);
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1.125rem;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+      margin-left: 1rem;
+      box-shadow: 0 6px 20px rgba(255,255,255,0.2);
+    }
+    
+    .btn-hero-outline:hover {
+      background: var(--white);
+      color: var(--primary-blue);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(255,255,255,0.4);
+    }
+    
+    /* Enhanced Carousel Controls */
+    .carousel-control-prev,
+    .carousel-control-next {
+      width: 70px;
+      height: 70px;
+      background: rgba(255,102,0,0.9);
+      border-radius: 50%;
+      top: 50%;
+      transform: translateY(-50%);
+      opacity: 1;
+      transition: all 0.3s ease;
+      border: 3px solid rgba(255,255,255,0.3);
+    }
+    
+    .carousel-control-prev {
+      left: 40px;
+    }
+    
+    .carousel-control-next {
+      right: 40px;
+    }
+    
+    .carousel-control-prev:hover,
+    .carousel-control-next:hover {
+      background: rgba(255,102,0,1);
+      border-color: var(--white);
+      transform: translateY(-50%) scale(1.1);
+    }
+    
+    .carousel-control-prev-icon,
+    .carousel-control-next-icon {
+      width: 30px;
+      height: 30px;
+    }
+    
+    .carousel-indicators {
+      bottom: 40px;
+      margin-bottom: 0;
+    }
+    
+    .carousel-indicators button {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      margin: 0 6px;
+      background-color: rgba(255,255,255,0.5);
+      border: 2px solid rgba(255,255,255,0.8);
+      transition: all 0.3s ease;
+    }
+    
+    .carousel-indicators .active {
+      background-color: var(--secondary-orange);
+      border-color: var(--white);
+      width: 40px;
+      border-radius: 10px;
+    }
+    
+/* ==================== ABOUT SECTION - CREATIVE DESIGN (UPDATED) ==================== */
+
+.about-creative-section {
+  padding: 6rem 0;
+  background: linear-gradient(135deg, #f8f9fa 0%, var(--white) 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.about-creative-section::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -10%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(0,102,204,0.05) 0%, transparent 70%);
+  border-radius: 50%;
+  animation: float 6s ease-in-out infinite;
+}
+
+.about-creative-section::after {
+  content: '';
+  position: absolute;
+  bottom: -30%;
+  left: -5%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(255,102,0,0.05) 0%, transparent 70%);
+  border-radius: 50%;
+  animation: float 8s ease-in-out infinite reverse;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(30px);
+  }
+}
+
+.about-creative-content {
+  position: relative;
+  z-index: 2;
+}
+
+.about-creative-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.about-creative-header h2 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  margin-bottom: 1rem;
+  color: var(--text-dark);
+  position: relative;
+  display: inline-block;
+}
+
+.about-creative-header h2::after {
+  content: '';
+  position: absolute;
+  bottom: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 4px;
+  background: linear-gradient(90deg, var(--secondary-orange) 0%, var(--primary-blue) 100%);
+  border-radius: 2px;
+}
+
+.about-creative-header p {
+  font-size: 1.125rem;
+  color: var(--text-light);
+  max-width: 600px;
+  margin: 2rem auto 0 auto;
+}
+
+/* About Grid Layout */
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+/* About Cards */
+.about-card {
+  background: var(--white);
+  border-radius: 16px;
+  padding: 2.5rem;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  border: 2px solid transparent;
+  position: relative;
+  overflow: hidden;
+}
+
+.about-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--secondary-orange), var(--primary-blue));
+  transition: left 0.4s ease;
+}
+
+.about-card:hover {
+  transform: translateY(-10px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--light-blue);
+}
+
+.about-card:hover::before {
+  left: 0;
+}
+
+.about-card-icon {
+  width: 70px;
+  height: 70px;
+  background: linear-gradient(135deg, var(--secondary-orange) 0%, #ff8533 100%);
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--white);
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  transition: all 0.4s ease;
+}
+
+.about-card:hover .about-card-icon {
+  transform: rotate(-10deg) scale(1.1);
+  background: linear-gradient(135deg, var(--primary-blue) 0%, var(--dark-blue) 100%);
+}
+
+.about-card h4 {
+  font-size: 1.375rem;
+  margin-bottom: 1rem;
+  color: var(--text-dark);
+}
+
+.about-card p {
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--text-light);
+  margin: 0;
+}
+
+/* Mission Vision Values Section */
+.about-mission-vision {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+  margin: 3rem 0 0 0;
+}
+
+.about-mission-text h3 {
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  color: var(--text-dark);
+}
+
+.about-mission-text h3 span {
+  color: var(--secondary-orange);
+}
+
+.about-mission-text p {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: var(--text-light);
+  margin-bottom: 1.5rem;
+}
+
+.about-mission-list {
+  list-style: none;
+  padding: 0;
+  margin: 2rem 0;
+}
+
+.about-mission-list li {
+  padding: 1rem 0;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 1rem;
+  color: var(--text-dark);
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.about-mission-list li:last-child {
+  border-bottom: none;
+}
+
+.about-mission-list i {
+  width: 30px;
+  height: 30px;
+  background: linear-gradient(135deg, var(--secondary-orange) 0%, #ff8533 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--white);
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.about-mission-image {
+  position: relative;
+}
+
+.about-mission-image img {
+  width: 100%;
+  border-radius: 20px;
+  box-shadow: var(--shadow-lg);
+}
+
+.about-image-badge {
+  position: absolute;
+  bottom: 30px;
+  right: 30px;
+  background: linear-gradient(135deg, var(--primary-blue) 0%, var(--dark-blue) 100%);
+  color: var(--white);
+  padding: 1.5rem;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: var(--shadow-lg);
+  backdrop-filter: blur(10px);
+}
+
+.about-image-badge-number {
+  font-size: 2.5rem;
+  font-weight: 800;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+
+.about-image-badge-text {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* CTA Button in About */
+.about-cta-button {
+  background: linear-gradient(135deg, var(--primary-blue) 0%, var(--dark-blue) 100%);
+  color: var(--white);
+  padding: 1rem 2.5rem;
+  border-radius: 50px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-weight: 600;
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: var(--shadow-md);
+  border: 2px solid transparent;
+}
+
+.about-cta-button:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--secondary-orange);
+  color: var(--white);
+}
+
+/* Responsive */
+@media (max-width: 991px) {
+  .about-mission-vision {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  
+  .about-creative-section::before,
+  .about-creative-section::after {
+    width: 400px;
+    height: 400px;
+  }
+}
+
+@media (max-width: 767px) {
+  .about-creative-section {
+    padding: 3rem 0;
+  }
+  
+  .about-creative-header h2 {
+    font-size: 1.75rem;
+  }
+  
+  .about-creative-header h2::after {
+    width: 70px;
+  }
+  
+  .about-grid {
+    gap: 1.5rem;
+  }
+  
+  .about-card {
+    padding: 1.5rem;
+  }
+  
+  .about-mission-text h3 {
+    font-size: 1.5rem;
+  }
+  
+  .about-image-badge {
+    bottom: 15px;
+    right: 15px;
+    padding: 1rem;
+  }
+  
+  .about-image-badge-number {
+    font-size: 2rem;
+  }
+  
+  .about-cta-button {
+    padding: 0.875rem 2rem;
+    font-size: 0.95rem;
+  }
+}
+
+
+    
+    /* Features Section - Creative Design */
+    .features-creative-section {
+      padding: 5rem 0;
+      background: var(--gray-bg);
+    }
+    
+    .features-creative-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+    
+    .features-creative-header h2 {
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      margin-bottom: 1rem;
+      color: var(--text-dark);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    
+    .features-creative-header .underline {
+      width: 100px;
+      height: 4px;
+      background: var(--secondary-orange);
+      margin: 0 auto 1.5rem auto;
+    }
+    
+    .features-creative-header p {
+      font-size: 1.125rem;
+      color: var(--text-light);
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    
+    .feature-creative-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 3rem 2rem;
+      text-align: center;
+      transition: all 0.4s ease;
+      height: 100%;
+      border: 3px solid transparent;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .feature-creative-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--secondary-orange) 0%, var(--primary-blue) 100%);
+      transform: scaleX(0);
+      transition: transform 0.4s ease;
+    }
+    
+    .feature-creative-card:hover::before {
+      transform: scaleX(1);
+    }
+    
+    .feature-creative-card:hover {
+      border-color: var(--light-blue);
+      transform: translateY(-10px);
+      box-shadow: var(--shadow-lg);
+    }
+    
+    .feature-creative-icon {
+      width: 100px;
+      height: 100px;
+      background: linear-gradient(135deg, var(--secondary-orange) 0%, #ff8533 100%);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 2rem auto;
+      color: var(--white);
+      font-size: 3rem;
+      transition: all 0.4s ease;
+      transform: rotate(-5deg);
+    }
+    
+    .feature-creative-card:hover .feature-creative-icon {
+      transform: rotate(0deg) scale(1.1);
+    }
+    
+    .feature-creative-card h4 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      color: var(--text-dark);
+      font-weight: 700;
+    }
+    
+    .feature-creative-card p {
+      font-size: 1rem;
+      color: var(--text-light);
+      line-height: 1.8;
+      margin-bottom: 0;
+    }
+    
+    /* Responsive */
+    @media (max-width: 991px) {
+      .about-content {
+        flex-direction: column;
+      }
+      
+      .about-badge {
+        bottom: 20px;
+        right: 20px;
+        padding: 1rem 1.5rem;
+      }
+      
+      .about-badge-number {
+        font-size: 2rem;
+      }
+    }
+    
+    @media (max-width: 767px) {
+      .about-section {
+        padding: 3rem 0;
+      }
+      
+      .features-creative-section {
+        padding: 3rem 0;
+      }
+      
+      .feature-creative-icon {
+        width: 80px;
+        height: 80px;
+        font-size: 2.5rem;
+      }
+    }
+
+
+    /* ==================== PAGE HEADER ==================== */
+    
+    .page-header {
+      background: linear-gradient(135deg, var(--primary-blue) 0%, var(--dark-blue) 100%);
+      color: var(--white);
+      padding: 3.5rem 0 2.5rem 0;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .page-header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120"><path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z" opacity=".1" fill="%23ffffff"/></svg>') no-repeat;
+      background-size: cover;
+      opacity: 0.1;
+    }
+    
+    .page-header-content {
+      position: relative;
+      z-index: 1;
+    }
+    
+    .page-header h1 {
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+    
+    .page-header p {
+      font-size: 1.125rem;
+      max-width: 700px;
+      margin: 0 auto;
+      opacity: 0.95;
+    }
+    
+    .breadcrumb {
+      background: transparent;
+      padding: 0;
+      margin: 0 0 2rem 0;
+      justify-content: center;
+    }
+    
+    .breadcrumb-item {
+      color: rgba(255,255,255,0.8);
+    }
+    
+    .breadcrumb-item.active {
+      color: var(--white);
+    }
+    
+    .breadcrumb-item a {
+      color: var(--white);
+      text-decoration: none;
+    }
+    
+    .breadcrumb-item + .breadcrumb-item::before {
+      color: rgba(255,255,255,0.6);
+    }
+    
+        /* ==================== JOURNALS LISTING ==================== */
+    
+    .journals-listing {
+      padding: 4rem 0;
+      background: var(--gray-bg);
+    }
+    
+    .results-info {
+      font-size: 1rem;
+      color: var(--text-light);
+      margin-bottom: 2rem;
+    }
+    
+    .journal-item {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 2.5rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.3s ease;
+      border-left: 5px solid transparent;
+    }
+    
+    .journal-item:hover {
+      box-shadow: var(--shadow-md);
+      border-left-color: var(--primary-blue);
+      transform: translateX(5px);
+    }
+    
+    .journal-header {
+      display: flex;
+      gap: 2rem;
+      margin-bottom: 1.5rem;
+    }
+    
+    .journal-icon-large {
+      width: 120px;
+      height: 120px;
+      background: linear-gradient(135deg, var(--light-blue) 0%, #e6f9ff 100%);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.3s ease;
+    }
+    
+    .journal-item:hover .journal-icon-large {
+      transform: scale(1.05);
+      box-shadow: var(--shadow-md);
+    }
+    
+    .journal-icon-large i {
+      font-size: 3.5rem;
+      color: var(--primary-blue);
+    }
+    
+    .journal-info {
+      flex: 1;
+    }
+    
+    .journal-info h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+      color: var(--text-dark);
+    }
+    
+    .journal-info h3 a {
+      color: var(--text-dark);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    
+    .journal-info h3 a:hover {
+      color: var(--primary-blue);
+    }
+    
+    .journal-issn {
+      font-size: 0.875rem;
+      color: var(--text-light);
+      margin-bottom: 1rem;
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    
+    .journal-badges {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+    
+    .badge-custom {
+      background: var(--light-blue);
+      color: var(--primary-blue);
+      padding: 0.5rem 1rem;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    .badge-custom i {
+      font-size: 0.9rem;
+    }
+    
+    .badge-custom.badge-oa {
+      background: #e3f2fd;
+      color: var(--primary-blue);
+    }
+    
+    .badge-custom.badge-indexed {
+      background: #fff3e0;
+      color: #ef6c00;
+    }
+    
+    .badge-custom.badge-frequency {
+      background: #e8f5e9;
+      color: #2e7d32;
+    }
+    
+    .journal-description {
+      color: var(--text-light);
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+      font-size: 1rem;
+    }
+    
+    .journal-stats {
+      display: flex;
+      gap: 2.5rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+    
+    .stat {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.95rem;
+      color: var(--text-light);
+    }
+    
+    .stat i {
+      font-size: 1.25rem;
+      color: var(--primary-blue);
+    }
+    
+    .stat-number {
+      font-weight: 700;
+      color: var(--text-dark);
+      font-size: 1.125rem;
+    }
+    
+    .journal-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    
+    .btn-view {
+      background: var(--primary-blue);
+      color: var(--white);
+      padding: 0.875rem 2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 1rem;
+    }
+    
+    .btn-view:hover {
+      background: var(--dark-blue);
+      color: var(--white);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+    
+    .btn-outline {
+      background: transparent;
+      color: var(--primary-blue);
+      padding: 0.875rem 2rem;
+      border: 2px solid var(--primary-blue);
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 1rem;
+    }
+    
+    .btn-outline:hover {
+      background: var(--primary-blue);
+      color: var(--white);
+      transform: translateY(-2px);
+    }
+    
+    /* ==================== SIDEBAR ==================== */
+    
+    .sidebar {
+      position: sticky;
+      top: 200px;
+    }
+    
+    .sidebar-widget {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.3s ease;
+    }
+    
+    .sidebar-widget:hover {
+      box-shadow: var(--shadow-md);
+    }
+    
+    .sidebar-widget h4 {
+      font-size: 1.375rem;
+      margin-bottom: 1.5rem;
+      color: var(--text-dark);
+      font-weight: 700;
+    }
+    
+    .category-list {
+      list-style: none;
+      padding: 0;
+    }
+    
+    .category-list li {
+      padding: 0.875rem 0;
+      border-bottom: 1px solid #f0f0f0;
+    }
+    
+    .category-list li:last-child {
+      border-bottom: none;
+    }
+    
+    .category-list a {
+      color: var(--text-dark);
+      text-decoration: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.3s ease;
+    }
+    
+    .category-list a:hover {
+      color: var(--primary-blue);
+      padding-left: 0.5rem;
+    }
+    
+    .category-count {
+      background: var(--light-blue);
+      color: var(--primary-blue);
+      padding: 0.375rem 0.875rem;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    
+    .quick-links {
+      list-style: none;
+      padding: 0;
+    }
+    
+    .quick-links li {
+      margin-bottom: 1rem;
+    }
+    
+    .quick-links a {
+      color: var(--text-light);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      transition: all 0.3s ease;
+      font-weight: 500;
+    }
+    
+    .quick-links a:hover {
+      color: var(--primary-blue);
+      padding-left: 0.5rem;
+    }
+    
+    .quick-links i {
+      font-size: 1.125rem;
+      color: var(--primary-blue);
+    }
+    
+    .sidebar-widget.help-widget {
+      background: linear-gradient(135deg, var(--primary-blue) 0%, var(--dark-blue) 100%);
+      color: var(--white);
+    }
+    
+    .sidebar-widget.help-widget h4 {
+      color: var(--white);
+    }
+    
+    .sidebar-widget.help-widget p {
+      color: rgba(255,255,255,0.9);
+      margin-bottom: 1.5rem;
+    }
+    
+    .btn-help {
+      background: var(--white);
+      color: var(--primary-blue);
+      padding: 0.75rem 1.5rem;
+      border-radius: 50px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+    
+    .btn-help:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    }
+    
+
+    /* ==================== JOURNALS SECTION ==================== */
+    
+    .journals-section {
+      padding: 5rem 0;
+      background: var(--white);
+    }
+    
+    .section-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    
+    .section-header h2 {
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      margin-bottom: 1rem;
+      color: var(--text-dark);
+    }
+    
+    .section-header p {
+      font-size: 1.125rem;
+      color: var(--text-light);
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    
+    .journal-card {
+      background: var(--white);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.3s ease;
+      height: 100%;
+      border: 2px solid #f0f0f0;
+    }
+    
+    .journal-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--primary-blue);
+    }
+    
+    .journal-icon {
+      background: linear-gradient(135deg, var(--light-blue) 0%, #e6f9ff 100%);
+      padding: 2rem;
+      text-align: center;
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .journal-icon i {
+      font-size: 4rem;
+      color: var(--primary-blue);
+    }
+    
+    .journal-body {
+      padding: 1.5rem;
+    }
+    
+    .journal-body h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.75rem;
+      color: var(--text-dark);
+    }
+    
+    .journal-body p {
+      font-size: 0.95rem;
+      color: var(--text-light);
+      margin-bottom: 1rem;
+    }
+    
+    .btn-explore {
+      color: var(--primary-blue);
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: gap 0.3s ease;
+    }
+    
+    .btn-explore:hover {
+      gap: 0.75rem;
+      color: var(--dark-blue);
+    }
+    
+    /* ==================== VIDEO SECTION ==================== */
+    
+    .video-section {
+      padding: 5rem 0;
+      background: linear-gradient(135deg, var(--dark-blue) 0%, var(--primary-blue) 100%);
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .video-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120"><path d="M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z" opacity=".1" fill="%23ffffff"/></svg>') no-repeat;
+      background-size: cover;
+      opacity: 0.1;
+    }
+    
+    .video-container {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      margin-top: 2rem;
+    }
+    
+    .video-wrapper {
+      position: relative;
+      padding-bottom: 56.25%; /* 16:9 aspect ratio */
+      height: 0;
+      overflow: hidden;
+    }
+    
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+    
+    /* ==================== FEATURES SECTION ==================== */
+    
+    .features-section {
+      padding: 5rem 0;
+      background: var(--light-blue);
+    }
+    
+    .feature-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 2rem;
+      text-align: center;
+      transition: all 0.3s ease;
+      height: 100%;
+      border: 2px solid transparent;
+    }
+    
+    .feature-card:hover {
+      border-color: var(--primary-blue);
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+    }
+    
+    .feature-icon {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, var(--primary-blue) 0%, var(--dark-blue) 100%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem auto;
+      color: var(--white);
+      font-size: 2rem;
+    }
+    
+    .feature-card h4 {
+      font-size: 1.375rem;
+      margin-bottom: 1rem;
+      color: var(--text-dark);
+    }
+    
+    .feature-card p {
+      font-size: 0.95rem;
+      color: var(--text-light);
+      line-height: 1.7;
+    }
+    
+    /* ==================== NEW CREATIVE STATS SECTION ==================== */
+    
+    .stats-section {
+      padding: 5rem 0;
+      background: linear-gradient(135deg, var(--secondary-orange) 0%, #ff8533 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .stats-section::before {
+      content: '';
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 50%;
+      top: -250px;
+      right: -250px;
+    }
+    
+    .stats-section::after {
+      content: '';
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 50%;
+      bottom: -200px;
+      left: -200px;
+    }
+    
+    .stats-container {
+      position: relative;
+      z-index: 1;
+    }
+    
+    .stat-box {
+      text-align: center;
+      padding: 2rem;
+      color: var(--white);
+    }
+    
+    .stat-icon {
+      width: 80px;
+      height: 80px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem auto;
+      font-size: 2.5rem;
+      backdrop-filter: blur(10px);
+      border: 2px solid rgba(255,255,255,0.3);
+    }
+    
+    .stat-number {
+      font-size: 3.5rem;
+      font-weight: 800;
+      font-family: 'Playfair Display', serif;
+      margin-bottom: 0.5rem;
+      line-height: 1;
+    }
+    
+    .stat-label {
+      font-size: 1.125rem;
+      font-weight: 500;
+      opacity: 0.95;
+    }
+    
+    /* ==================== INDEXING SECTION (Brand Carousel) ==================== */
+    
+    .indexing-section {
+      padding: 5rem 0;
+      background: var(--gray-bg);
+    }
+    
+    .indexing-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    
+    .indexing-header h2 {
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      color: var(--text-dark);
+      margin-bottom: 1rem;
+    }
+    
+    .indexing-header p {
+      font-size: 1.125rem;
+      color: var(--text-light);
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    
+    .brand-carousel-container {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 3rem 2rem;
+      box-shadow: var(--shadow-sm);
+      margin-top: 2rem;
+    }
+    
+    .brand-item {
+      padding: 1.5rem;
+    }
+    
+    .brand-logo-wrapper {
+      background: var(--white);
+      /* border: 2px solid #e0e0e0; */
+      border-radius: 12px;
+      padding: 2rem;
+      height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+
+      
+       border-color: var(--primary-blue);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-5px);
+    }
+    
+    .brand-logo-wrapper:hover {
+      border-color: var(--primary-blue);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-5px);
+    }
+    
+    .brand-logo-wrapper img {
+      max-width: 90%;
+      max-height: 90%;
+      object-fit: contain;
+      filter: grayscale(100%);
+      opacity: 0.7;
+      transition: all 0.3s ease;
+      filter: grayscale(0%);
+      opacity: 1;
+    }
+    
+    .brand-logo-wrapper:hover img {
+      filter: grayscale(0%);
+      opacity: 1;
+    }
+    
+    /* Slick Carousel Custom Controls */
+    .slick-prev,
+    .slick-next {
+      width: 50px;
+      height: 50px;
+      background: var(--primary-blue) !important;
+      border-radius: 50%;
+      z-index: 10;
+    }
+    
+    .slick-prev:hover,
+    .slick-next:hover {
+      background: var(--dark-blue) !important;
+    }
+    
+    .slick-prev {
+      left: -60px;
+    }
+    
+    .slick-next {
+      right: -60px;
+    }
+    
+    .slick-prev:before,
+    .slick-next:before {
+      font-size: 24px;
+    }
+    
+    .slick-dots {
+      bottom: -50px;
+    }
+    
+    .slick-dots li button:before {
+      font-size: 12px;
+      color: var(--primary-blue);
+    }
+    
+    .slick-dots li.slick-active button:before {
+      color: var(--secondary-orange);
+    }
+    
+   /* ==================== TESTIMONIALS SECTION - ULTRA MODERN & INNOVATIVE ==================== */
+
+.testimonials-modern-section {
+  padding: 7rem 0;
+  background: var(--white);
+  position: relative;
+  overflow: visible;
+}
+
+/* Animated background elements */
+.testimonials-modern-section::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(0,102,204,0.03) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: float 8s ease-in-out infinite;
+}
+
+.testimonials-modern-section::after {
+  content: '';
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(255,102,0,0.03) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: float 10s ease-in-out infinite reverse;
+}
+
+.testimonials-modern-content {
+  position: relative;
+  z-index: 2;
+}
+
+.testimonials-modern-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.testimonials-modern-header h2 {
+  font-size: clamp(2.5rem, 6vw, 3.5rem);
+  margin-bottom: 1rem;
+  color: var(--text-dark);
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.testimonials-modern-header .accent-line {
+  width: 120px;
+  height: 5px;
+  background: linear-gradient(90deg, var(--secondary-orange) 0%, var(--primary-blue) 100%);
+  margin: 1rem auto;
+  border-radius: 10px;
+}
+
+.testimonials-modern-header p {
+  font-size: 1.25rem;
+  color: var(--text-light);
+  max-width: 700px;
+  margin: 1.5rem auto 0;
+}
+
+/* ==================== MODERN CAROUSEL ==================== */
+
+.testimonials-carousel-modern {
+  position: relative;
+  margin-top: 3rem;
+}
+
+.carousel-wrapper-modern {
+  perspective: 1200px;
+}
+
+.testimonial-slide-modern {
+  display: none;
+  animation: slideInUp 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.testimonial-slide-modern.active {
+  display: flex;
+  gap: 3rem;
+  align-items: center;
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Left Side - Image & Quote Mark */
+.testimonial-visual {
+  flex: 0 0 40%;
+  position: relative;
+}
+
+.testimonial-image-wrapper {
+  position: relative;
+  width: 100%;
+  padding-bottom: 100%;
+}
+
+.testimonial-image-wrapper img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+}
+
+.testimonial-badge-modern {
+  position: absolute;
+  bottom: 30px;
+  left: 30px;
+  background: linear-gradient(135deg, var(--secondary-orange) 0%, #ff8533 100%);
+  color: var(--white);
+  padding: 1.5rem 2rem;
+  border-radius: 15px;
+  box-shadow: 0 10px 40px rgba(255,102,0,0.3);
+  backdrop-filter: blur(20px);
+  z-index: 10;
+}
+
+.badge-number {
+  font-size: 2.5rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.badge-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-top: 0.5rem;
+}
+
+/* Right Side - Content */
+.testimonial-content-modern {
+  flex: 0 0 60%;
+}
+
+.quote-icon-modern {
+  font-size: 5rem;
+  color: var(--secondary-orange);
+  opacity: 0.15;
+  line-height: 1;
+  margin-bottom: 1rem;
+}
+
+.testimonial-text-modern {
+  font-size: 1.3rem;
+  line-height: 1.9;
+  color: var(--text-dark);
+  margin-bottom: 2rem;
+  font-weight: 500;
+}
+
+.testimonial-author-modern {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding-bottom: 2rem;
+  border-bottom: 2px solid var(--light-blue);
+}
+
+.author-avatar-modern {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary-blue) 0%, var(--dark-blue) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--white);
+  font-size: 2rem;
+  font-weight: 700;
+  box-shadow: 0 10px 30px rgba(0,102,204,0.3);
+}
+
+.author-info-modern h4 {
+  font-size: 1.375rem;
+  margin-bottom: 0.25rem;
+  color: var(--text-dark);
+}
+
+.author-info-modern p {
+  font-size: 1rem;
+  color: var(--text-light);
+  margin: 0;
+}
+
+.author-rating-modern {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.author-rating-modern i {
+  color: #ffc107;
+  font-size: 1rem;
+}
+
+/* Bottom Stats */
+.testimonial-stats-modern {
+  display: flex;
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.stat-item-modern {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.stat-icon-modern {
+  width: 45px;
+  height: 45px;
+  background: var(--light-blue);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary-blue);
+  font-size: 1.25rem;
+}
+
+.stat-text-modern {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-number-modern {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--secondary-orange);
+  line-height: 1;
+}
+
+.stat-label-modern {
+  font-size: 0.85rem;
+  color: var(--text-light);
+}
+
+/* ==================== CAROUSEL CONTROLS ==================== */
+
+.carousel-controls-modern {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 3rem;
+  gap: 2rem;
+}
+
+.carousel-nav-modern {
+  display: flex;
+  gap: 1rem;
+}
+
+.carousel-btn-modern {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--white);
+  border: 2px solid var(--light-blue);
+  color: var(--primary-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 1.25rem;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.carousel-btn-modern:hover {
+  background: var(--primary-blue);
+  color: var(--white);
+  border-color: var(--primary-blue);
+  transform: scale(1.1);
+}
+
+.carousel-indicators-modern {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.indicator-dot-modern {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--light-blue);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+}
+
+.indicator-dot-modern.active {
+  background: var(--secondary-orange);
+  width: 40px;
+  border-radius: 6px;
+  box-shadow: 0 4px 15px rgba(255,102,0,0.3);
+}
+
+.carousel-counter-modern {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  min-width: 60px;
+  text-align: right;
+}
+
+.carousel-counter-modern span {
+  color: var(--text-light);
+  font-weight: 500;
+}
+
+/* ==================== RESPONSIVE ==================== */
+
+@media (max-width: 1024px) {
+  .testimonial-slide-modern.active {
+    flex-direction: column;
+    gap: 2rem;
+  }
+  
+  .testimonial-visual {
+    flex: 0 0 100%;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+  
+  .testimonial-content-modern {
+    flex: 0 0 100%;
+  }
+  
+  .testimonial-text-modern {
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .testimonials-modern-section {
+    padding: 4rem 0;
+  }
+  
+  .testimonials-modern-header h2 {
+    font-size: 1.75rem;
+  }
+  
+  .testimonials-modern-header .accent-line {
+    width: 80px;
+  }
+  
+  .testimonials-modern-header p {
+    font-size: 1rem;
+  }
+  
+  .testimonial-text-modern {
+    font-size: 1rem;
+    line-height: 1.7;
+  }
+  
+  .testimonial-author-modern {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .carousel-controls-modern {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  
+  .carousel-nav-modern {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .testimonial-image-wrapper img {
+    border-radius: 15px;
+  }
+  
+  .testimonial-badge-modern {
+    bottom: 15px;
+    left: 15px;
+    padding: 1rem 1.5rem;
+  }
+  
+  .badge-number {
+    font-size: 2rem;
+  }
+  
+  .quote-icon-modern {
+    font-size: 3rem;
+  }
+}
+
+
+    
+    /* ==================== NEWSLETTER SECTION ==================== */
+    
+    .newsletter-section {
+      padding: 5rem 0;
+      background: linear-gradient(135deg, var(--primary-blue) 0%, var(--dark-blue) 100%);
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .newsletter-section::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -10%;
+      width: 500px;
+      height: 500px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 50%;
+    }
+    
+    .newsletter-section::after {
+      content: '';
+      position: absolute;
+      bottom: -30%;
+      left: -5%;
+      width: 400px;
+      height: 400px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 50%;
+    }
+    
+    .newsletter-content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    
+    .newsletter-icon {
+      width: 80px;
+      height: 80px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 2rem auto;
+      font-size: 2.5rem;
+    }
+    
+    .newsletter-content h2 {
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      margin-bottom: 1rem;
+      color: var(--white);
+    }
+    
+    .newsletter-content p {
+      font-size: 1.25rem;
+      margin-bottom: 2.5rem;
+      opacity: 0.95;
+    }
+    
+    .newsletter-form {
+      display: flex;
+      gap: 1rem;
+      max-width: 600px;
+      margin: 0 auto;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    
+    .newsletter-form input {
+      flex: 1;
+      min-width: 300px;
+      padding: 1rem 1.5rem;
+      border: 3px solid rgba(255,255,255,0.3);
+      border-radius: 50px;
+      background: rgba(255,255,255,0.15);
+      color: var(--white);
+      font-size: 1rem;
+      backdrop-filter: blur(10px);
+    }
+    
+    .newsletter-form input::placeholder {
+      color: rgba(255,255,255,0.8);
+    }
+    
+    .newsletter-form input:focus {
+      outline: none;
+      border-color: var(--white);
+      background: rgba(255,255,255,0.25);
+    }
+    
+    .newsletter-form button {
+      background: var(--secondary-orange);
+      color: var(--white);
+      border: none;
+      padding: 1rem 3rem;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+    
+    .newsletter-form button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+    }
+    
+    .newsletter-features {
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      margin-top: 3rem;
+      flex-wrap: wrap;
+    }
+    
+    .newsletter-feature {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    
+    .newsletter-feature i {
+      font-size: 1.5rem;
+    }
+    
+    /* ==================== CTA SECTION ==================== */
+    
+    .cta-section {
+      padding: 4rem 0;
+      background: var(--light-blue);
+    }
+    
+    .cta-content {
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    
+    .cta-content h2 {
+      font-size: clamp(1.875rem, 4vw, 2.5rem);
+      margin-bottom: 1rem;
+      color: var(--text-dark);
+    }
+    
+    .cta-content p {
+      font-size: 1.125rem;
+      color: var(--text-light);
+      margin-bottom: 2rem;
+    }
+    
+    .btn-cta {
+      background: var(--secondary-orange);
+      color: var(--white);
+      padding: 1rem 2.5rem;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1.125rem;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.3s ease;
+      border: 2px solid var(--secondary-orange);
+    }
+    
+    .btn-cta:hover {
+      background: transparent;
+      color: var(--secondary-orange);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-lg);
+    }
+    
+    /* ==================== MODAL (POPUP FORM) ==================== */
+    
+    .modal-content {
+      border-radius: 20px;
+      border: none;
+      overflow: hidden;
+    }
+    
+    .modal-header {
+      background: linear-gradient(135deg, var(--primary-blue) 0%, var(--dark-blue) 100%);
+      color: var(--white);
+      padding: 2rem;
+      border: none;
+    }
+    
+    .modal-header h3 {
+      margin: 0;
+      font-size: 1.75rem;
+    }
+    
+    .modal-header .btn-close {
+      filter: brightness(0) invert(1);
+    }
+    
+    .modal-body {
+      padding: 2rem;
+    }
+    
+    .form-label {
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 0.5rem;
+    }
+    
+    .form-control,
+    .form-select {
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      border: 2px solid #e0e0e0;
+      transition: all 0.3s ease;
+    }
+    
+    .form-control:focus,
+    .form-select:focus {
+      border-color: var(--primary-blue);
+      box-shadow: 0 0 0 3px rgba(0,102,204,0.1);
+    }
+    
+    .btn-submit-form {
+      background: var(--secondary-orange);
+      color: var(--white);
+      padding: 0.875rem 2rem;
+      border: none;
+      border-radius: 50px;
+      font-weight: 600;
+      width: 100%;
+      transition: all 0.3s ease;
+    }
+    
+    .btn-submit-form:hover {
+      background: #e55a00;
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+    
+    /* ==================== FOOTER ==================== */
+    
+    .footer {
+      background: var(--dark-blue);
+      color: var(--white);
+      padding: 4rem 0 0 0;
+    }
+    
+    .footer-content {
+      padding-bottom: 3rem;
+    }
+    
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+    
+    .footer-brand img {
+      height: 50px;
+      width: auto;
+      filter: brightness(0) invert(1);
+    }
+    
+    .footer-brand-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--white);
+    }
+    
+    .footer-description {
+      color: rgba(255,255,255,0.8);
+      margin-bottom: 1.5rem;
+      line-height: 1.7;
+    }
+    
+    .footer-social {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+    
+    .social-link {
+      width: 45px;
+      height: 45px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      text-decoration: none;
+      font-size: 1.25rem;
+      transition: all 0.3s ease;
+    }
+    
+    .social-link:hover {
+      background: var(--secondary-orange);
+      color: var(--white);
+      transform: translateY(-5px);
+    }
+    
+    .footer-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.375rem;
+      margin-bottom: 1.5rem;
+      color: var(--white);
+      font-weight: 700;
+    }
+    
+    .footer-links {
+      list-style: none;
+      padding: 0;
+    }
+    
+    .footer-links li {
+      margin-bottom: 0.875rem;
+    }
+    
+    .footer-links a {
+      color: rgba(255,255,255,0.8);
+      text-decoration: none;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    .footer-links a:hover {
+      color: var(--secondary-orange);
+      padding-left: 0.5rem;
+    }
+    
+    .footer-links a i {
+      font-size: 0.875rem;
+    }
+    
+    .footer-contact {
+      background: rgba(255,255,255,0.05);
+      padding: 1.5rem;
+      border-radius: 12px;
+      margin-top: 1.5rem;
+    }
+    
+    .footer-contact-item {
+      display: flex;
+      align-items: start;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      color: rgba(255,255,255,0.9);
+    }
+    
+    .footer-contact-item:last-child {
+      margin-bottom: 0;
+    }
+    
+    .footer-contact-item i {
+      font-size: 1.25rem;
+      color: var(--secondary-orange);
+      margin-top: 0.25rem;
+    }
+    
+    .footer-bottom {
+      background: rgba(0,0,0,0.2);
+      padding: 1.5rem 0;
+      text-align: center;
+      color: rgba(255,255,255,0.7);
+      font-size: 0.875rem;
+    }
+    
+    .footer-bottom a {
+      color: var(--secondary-orange);
+      text-decoration: none;
+      margin: 0 0.5rem;
+    }
+    
+    .footer-bottom a:hover {
+      text-decoration: underline;
+    }
+    
+    /* ==================== RESPONSIVE ==================== */
+    
+    /* Tablet (768px - 991px) */
+    @media (max-width: 991px) {
+      .carousel-item {
+        height: 600px;
+      }
+      
+      .carousel-caption {
+        bottom: 25%;
+        left: 5%;
+        right: 5%;
+      }
+      
+      .carousel-control-prev {
+        left: 20px;
+      }
+      
+      .carousel-control-next {
+        right: 20px;
+      }
+      
+      .slick-prev {
+        left: -30px;
+      }
+      
+      .slick-next {
+        right: -30px;
+      }
+    }
+    
+    /* Mobile (max-width: 767px) */
+    @media (max-width: 767px) {
+      .carousel-item {
+        height: 550px;
+      }
+      
+      .carousel-caption {
+        bottom: 15%;
+        left: 5%;
+        right: 5%;
+      }
+      
+      .carousel-caption h1 {
+        font-size: 1.875rem;
+        margin-bottom: 1rem;
+      }
+      
+      .carousel-caption p {
+        font-size: 1rem;
+        margin-bottom: 1.5rem;
+      }
+      
+      .btn-hero-primary,
+      .btn-hero-outline {
+        padding: 0.875rem 2rem;
+        font-size: 1rem;
+      }
+      
+      .btn-hero-outline {
+        margin-left: 0;
+        margin-top: 0.75rem;
+      }
+      
+      .carousel-control-prev,
+      .carousel-control-next {
+        width: 50px;
+        height: 50px;
+      }
+      
+      .carousel-control-prev {
+        left: 10px;
+      }
+      
+      .carousel-control-next {
+        right: 10px;
+      }
+      
+      .carousel-indicators {
+        bottom: 20px;
+      }
+      
+      .carousel-indicators button {
+        width: 10px;
+        height: 10px;
+        margin: 0 4px;
+      }
+      
+      .carousel-indicators .active {
+        width: 25px;
+      }
+      
+      .journals-section,
+      .features-section,
+      .testimonial-section,
+      .indexing-section,
+      .video-section,
+      .newsletter-section,
+      .stats-section {
+        padding: 3rem 0;
+      }
+      
+      .testimonial-clean {
+        padding: 2rem;
+        margin: 0 0.5rem;
+      }
+      
+      .testimonial-carousel .carousel-control-prev {
+        left: -10px;
+      }
+      
+      .testimonial-carousel .carousel-control-next {
+        right: -10px;
+      }
+      
+      .newsletter-form {
+        flex-direction: column;
+      }
+      
+      .newsletter-form input {
+        min-width: 100%;
+      }
+      
+      .newsletter-features {
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+      
+      .footer {
+        padding: 3rem 0 0 0;
+      }
+      
+      .slick-prev,
+      .slick-next {
+        display: none !important;
+      }
+      
+      .stat-number {
+        font-size: 2.5rem;
+      }
+    }
+    
+    /* Large Desktop (1400px+) */
+    @media (min-width: 1400px) {
+      .carousel-item {
+        height: 800px;
+      }
+      
+      .carousel-control-prev {
+        left: 60px;
+      }
+      
+      .carousel-control-next {
+        right: 60px;
+      }
+    }
+
+    /* ==================== FILTER SECTION ==================== */
+    
+    .filter-section {
+      background: var(--white);
+      padding: 2rem 0;
+      border-bottom: 2px solid #e0e0e0;
+      position: sticky;
+      top: 73px;
+      z-index: 999;
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    
+    .filter-item {
+      flex: 1;
+      min-width: 200px;
+    }
+    
+    .filter-item label {
+      font-weight: 600;
+      font-size: 0.875rem;
+      margin-bottom: 0.5rem;
+      display: block;
+      color: var(--text-dark);
+    }
+    
+    .filter-item select,
+    .filter-item input {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 2px solid #e0e0e0;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+      background: var(--white);
+    }
+    
+    .filter-item select:focus,
+    .filter-item input:focus {
+      outline: none;
+      border-color: var(--primary-blue);
+      box-shadow: 0 0 0 3px rgba(0,102,204,0.1);
+    }
+    
+    .btn-filter {
+      background: var(--primary-blue);
+      color: var(--white);
+      border: none;
+      padding: 0.75rem 2rem;
+      border-radius: 50px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      align-self: end;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    .btn-filter:hover {
+      background: var(--dark-blue);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+    
+    
+    /* ==================== ANIMATIONS ==================== */
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @keyframes pulse {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.05);
+      }
+    }
+  </style>
+</head>
+<body>
+  
+  <!-- ==================== TOP BAR ==================== -->
+  
+  <div class="top-bar">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-center flex-wrap">
+        <div class="d-flex align-items-center gap-3">
+          <a href="mailto:info@oaskpublishers.com">
+            <i class="bi bi-envelope-fill"></i> info@oaskpublishers.com
+          </a>
+          <a href="tel:+1234567890" class="d-none d-md-inline">
+            <i class="bi bi-telephone-fill"></i> +1 (234) 567-890
+          </a>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+          <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+          <a href="#" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+          <a href="#" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- ==================== HEADER WITH DROPDOWN ==================== -->
+  
+  <header class="main-header">
+    <nav class="navbar navbar-expand-lg navbar-light py-3">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">
+          <i class="bi bi-journal-text"></i>
+          OASK Publishers
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto align-items-lg-center">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="index.html#about">About Us</a>
+            </li>
+            
+            <!-- Journals Dropdown with Arrow -->
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle active" href="#" id="journalsDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                Journals
+              </a>
+              <ul class="dropdown-menu" aria-labelledby="journalsDropdown">
+                <li><h6 class="dropdown-header">Browse Journals</h6></li>
+                <li><a class="dropdown-item" href="journals.html"><i class="bi bi-heart-pulse-fill"></i> Clinical Psychology & Neurology</a></li>
+                <li><a class="dropdown-item" href="journals.html"><i class="bi bi-tree-fill"></i> Environmental Science & Agriculture</a></li>
+                <li><a class="dropdown-item" href="journals.html"><i class="bi bi-graph-up-arrow"></i> Business & Econometrics</a></li>
+                <li><a class="dropdown-item" href="journals.html"><i class="bi bi-capsule"></i> Medical & Clinical Nursing</a></li>
+                <li><a class="dropdown-item" href="journals.html"><i class="bi bi-clipboard2-pulse"></i> Clinical Reviews & Case Studies</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item" href="journals.html"><i class="bi bi-collection"></i> View All Journals</a></li>
+              </ul>
+            </li>
+            
+            <li class="nav-item">
+              <a class="nav-link" href="index.html#authors">For Authors</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="index.html#reviewers">For Reviewers</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="index.html#contact">Contact</a>
+            </li>
+            <li class="nav-item ms-lg-3">
+              <button class="btn btn-submit" data-bs-toggle="modal" data-bs-target="#submitModal">Submit Manuscript</button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+  
+  <!-- ==================== PAGE HEADER ==================== -->
+  
+  <section class="page-header">
+    <div class="container">
+      <div class="page-header-content">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Our Journals</li>
+          </ol>
+        </nav>
+        <h1>Explore Our Academic Journals</h1>
+        <p>Browse our collection of peer-reviewed, open-access journals across medical, clinical, business, environmental, and agricultural sciences.</p>
+      </div>
+    </div>
+  </section>
+  
+  <!-- ==================== FILTER SECTION ==================== -->
+  
+  <section class="filter-section">
+    <div class="container">
+      <div class="filter-bar">
+        <div class="filter-item">
+          <label for="category"><i class="bi bi-funnel-fill"></i> Category</label>
+          <select id="category">
+            <option value="">All Categories</option>
+            <option value="medical">Medical Sciences</option>
+            <option value="clinical">Clinical Research</option>
+            <option value="business">Business & Economics</option>
+            <option value="environmental">Environmental Science</option>
+            <option value="agricultural">Agricultural Research</option>
+          </select>
+        </div>
+        
+        <div class="filter-item">
+          <label for="frequency"><i class="bi bi-calendar3"></i> Publication Frequency</label>
+          <select id="frequency">
+            <option value="">All Frequencies</option>
+            <option value="monthly">Monthly</option>
+            <option value="bimonthly">Bi-monthly</option>
+            <option value="quarterly">Quarterly</option>
+          </select>
+        </div>
+        
+        <div class="filter-item">
+          <label for="search"><i class="bi bi-search"></i> Search Journals</label>
+          <input type="text" id="search" placeholder="Search by title or ISSN...">
+        </div>
+        
+        <button class="btn-filter"><i class="bi bi-sliders"></i> Apply Filters</button>
+      </div>
+    </div>
+  </section>
+  
+  <!-- ==================== JOURNALS LISTING ==================== -->
+  
+  <section class="journals-listing">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-8">
+          <div class="results-info">
+            <p><i class="bi bi-info-circle-fill"></i> Showing <strong>5 journals</strong> across all categories</p>
+          </div>
+          
+          <!-- Journal Item 1 -->
+          <div class="journal-item">
+            <div class="journal-header">
+              <div class="journal-icon-large">
+                <i class="bi bi-heart-pulse-fill"></i>
+              </div>
+              <div class="journal-info">
+                <h3><a href="#">Journal of Clinical Psychology and Neurology</a></h3>
+                <div class="journal-issn">
+                  <span><strong>ISSN:</strong> 2789-1234 (Online)</span>
+                  <span><strong>e-ISSN:</strong> 2789-5678</span>
+                </div>
+                <div class="journal-badges">
+                  <span class="badge-custom"><i class="bi bi-check-circle-fill"></i> Peer Reviewed</span>
+                  <span class="badge-custom badge-oa"><i class="bi bi-unlock-fill"></i> Open Access</span>
+                  <span class="badge-custom badge-indexed"><i class="bi bi-bookmark-check-fill"></i> CrossRef Indexed</span>
+                  <span class="badge-custom badge-frequency"><i class="bi bi-calendar-event"></i> Quarterly</span>
+                </div>
+              </div>
+            </div>
+            
+            <p class="journal-description">
+              The Journal of Clinical Psychology and Neurology publishes high-quality research in clinical psychology, neurology, psychiatry, and related mental health sciences. Our mission is to advance understanding of neurological disorders, psychological interventions, and clinical practices through rigorous peer-reviewed research.
+            </p>
+            
+            <div class="journal-stats">
+              <div class="stat">
+                <i class="bi bi-file-earmark-text-fill"></i>
+                <span><span class="stat-number">124</span> Articles Published</span>
+              </div>
+              <div class="stat">
+                <i class="bi bi-eye-fill"></i>
+                <span><span class="stat-number">15K+</span> Monthly Views</span>
+              </div>
+              <div class="stat">
+                <i class="bi bi-download"></i>
+                <span><span class="stat-number">8K+</span> Downloads</span>
+              </div>
+              <div class="stat">
+                <i class="bi bi-clock-fill"></i>
+                <span><span class="stat-number">45</span> Days Avg. Review</span>
+              </div>
+            </div>
+            
+            <div class="journal-actions">
+              <a href="#" class="btn-view">
+                <i class="bi bi-book"></i> View Journal
+              </a>
+              <a href="#" class="btn-outline" data-bs-toggle="modal" data-bs-target="#submitModal">
+                <i class="bi bi-upload"></i> Submit Article
+              </a>
+              <a href="#" class="btn-outline">
+                <i class="bi bi-info-circle"></i> Author Guidelines
+              </a>
+            </div>
+          </div>
+          
+          <!-- Journal Item 2 -->
+          <div class="journal-item">
+            <div class="journal-header">
+              <div class="journal-icon-large">
+                <i class="bi bi-tree-fill"></i>
+              </div>
+              <div class="journal-info">
+                <h3><a href="#">Journal of Environmental Science and Agricultural Research</a></h3>
+                <div class="journal-issn">
+                  <span><strong>ISSN:</strong> 2790-2345 (Online)</span>
+                  <span><strong>e-ISSN:</strong> 2790-6789</span>
+                </div>
+                <div class="journal-badges">
+                  <span class="badge-custom"><i class="bi bi-check-circle-fill"></i> Peer Reviewed</span>
+                  <span class="badge-custom badge-oa"><i class="bi bi-unlock-fill"></i> Open Access</span>
+                  <span class="badge-custom badge-indexed"><i class="bi bi-bookmark-check-fill"></i> CrossRef Indexed</span>
+                  <span class="badge-custom badge-frequency"><i class="bi bi-calendar-event"></i> Bi-monthly</span>
+                </div>
+              </div>
+            </div>
+            
+            <p class="journal-description">
+              Dedicated to publishing cutting-edge research in environmental sustainability, climate change, agricultural innovation, and ecosystem management. We welcome interdisciplinary studies that address global environmental challenges and promote sustainable agricultural practices.
+            </p>
+            
+            <div class="journal-stats">
+              <div class="stat">
+                <i class="bi bi-file-earmark-text-fill"></i>
+                <span><span class="stat-number">186</span> Articles Published</span>
+              </div>
+              <div class="stat">
+                <i class="bi bi-eye-fill"></i>
+                <span><span class="stat-number">22K+</span> Monthly Views</span>
+              </div>
+              <div class="stat">
+                <i class="bi bi-download"></i>
+                <span><span class="stat-number">12K+</span> Downloads</span>
+              </div>
+              <div class="stat">
+                <i class="bi bi-clock-fill"></i>
+                <span><span class="stat-number">38</span> Days Avg. Review</span>
+              </div>
+            </div>
+            
+            <div class="journal-actions">
+              <a href="#" class="btn-view">
+                <i class="bi bi-book"></i> View Journal
+              </a>
+              <a href="#" class="btn-outline" data-bs-toggle="modal" data-bs-target="#submitModal">
+                <i class="bi bi-upload"></i> Submit Article
+              </a>
+              <a href="#" class="btn-outline">
+                <i class="bi bi-info-circle"></i> Author Guidelines
+              </a>
+            </div>
+          </div>
+          
+          <!-- Journal Item 3 -->
+          <div class="journal-item">
+            <div class="journal-header">
+              <div class="journal-icon-large">
+                <i class="bi bi-graph-up-arrow"></i>
+              </div>
+              <div class="journal-info">
+                <h3><a href="#">Journal of Business and Econometrics Studies</a></h3>
+                <div class="journal-issn">
+                  <span><strong>ISSN:</strong> 2791-3456 (Online)</span>
+                  <span><strong>e-ISSN:</strong> 2791-7890</span>
+                </div>
+                <div class="journal-badges">
+                  <span class="badge-custom"><i class="bi bi-check-circle-fill"></i> Peer Reviewed</span>
+                  <span class="badge-custom badge-oa"><i class="bi bi-unlock-fill"></i> Open Access</span>
+                  <span class="badge-custom badge-indexed"><i class="bi bi-bookmark-check-fill"></i> CrossRef Indexed</span>
+                  <span class="badge-custom badge-frequency"><i class="bi bi-calendar-event"></i> Quarterly</span>
+                </div>
+              </div>
+            </div>
+            
+            <p class="journal-description">
+              A premier platform for business research, econometric analysis, financial modeling, and economic policy studies. We publish empirical and theoretical research that contributes to understanding of global business dynamics, market behavior, and economic development.
+            </p>
+            
+            <div class="journal-stats">
+              <div class="stat">
+                <i class="bi bi-file-earmark-text-fill"></i>
+                <span><span class="stat-number">98</span> Articles Published</span>
+              </div>
+              <div class="stat">
+                <i class="bi bi-eye-fill"></i>
+                <span><span class="stat-number">18K+</span> Monthly Views</span>
+              </div>
+              <div class="stat">
+                <i class="bi bi-download"></i>
+                <span><span class="stat-number">9K+</span> Downloads</span>
+              </div>
+              <div class="stat">
+                <i class="bi bi-clock-fill"></i>
+                <span><span class="stat-number">42</span> Days Avg. Review</span>
+              </div>
+            </div>
+            
+            <div class="journal-actions">
+              <a href="#" class="btn-view">
+                <i class="bi bi-book"></i> View Journal
+              </a>
+              <a href="#" class="btn-outline" data-bs-toggle="modal" data-bs-target="#submitModal">
+                <i class="bi bi-upload"></i> Submit Article
+              </a>
+              <a href="#" class="btn-outline">
+                <i class="bi bi-info-circle"></i> Author Guidelines
+              </a>
+            </div>
+          </div>
+          
+          <!-- Journal Item 4 -->
+          <div class="journal-item">
+            <div class="journal-header">
+              <div class="journal-icon-large">
+                <i class="bi bi-capsule"></i>
+              </div>
+              <div class="journal-info">
+                <h3><a href="#">Journal of Medical and Clinical Nursing Studies</a></h3>
+                <div class="journal-issn">
+                  <span><strong>ISSN:</strong> 2792-4567 (Online)</span>
+                  <span><strong>e-ISSN:</strong> 2792-8901</span>
+                </div>
+                <div class="journal-badges">
+                  <span class="badge-custom"><i class="bi bi-check-circle-fill"></i> Peer Reviewed</span>
+                  <span class="badge-custom badge-oa"><i class="bi bi-unlock-fill"></i> Open Access</span>
+                  <span class="badge-custom badge-indexed"><i class="bi bi-bookmark-check-fill"></i> CrossRef Indexed</span>
+                  <span class="badge-custom badge-frequency"><i class="bi bi-calendar-event"></i> Bi-monthly</span>
+                </div>
+              </div>
+            </div>
+            
+            <p class="journal-description">
+              Focused on advancing evidence-based nursing practice, patient care excellence, clinical education, and nursing research. We welcome original research, systematic reviews, and case studies that contribute to improving healthcare outcomes and nursing professionalism.
+            </p>
+            
+            <div class="journal-stats">
+              <div class="stat">
+                <i class="bi bi-file-earmark-text-fill"></i>
+                <span><span class="stat-number">156</span> Articles Published</span>
+              </div>
+              <div class="stat">
+                <i class="bi bi-eye-fill"></i>
+                <span><span class="stat-number">20K+</span> Monthly Views</span>
+              </div>
+              <div class="stat">
+                <i class="bi bi-download"></i>
+                <span><span class="stat-number">11K+</span> Downloads</span>
+              </div>
+              <div class="stat">
+                <i class="bi bi-clock-fill"></i>
+                <span><span class="stat-number">40</span> Days Avg. Review</span>
+              </div>
+            </div>
+            
+            <div class="journal-actions">
+              <a href="#" class="btn-view">
+                <i class="bi bi-book"></i> View Journal
+              </a>
+              <a href="#" class="btn-outline" data-bs-toggle="modal" data-bs-target="#submitModal">
+                <i class="bi bi-upload"></i> Submit Article
+              </a>
+              <a href="#" class="btn-outline">
+                <i class="bi bi-info-circle"></i> Author Guidelines
+              </a>
+            </div>
+          </div>
+          
+          <!-- Journal Item 5 -->
+          <div class="journal-item">
+            <div class="journal-header">
+              <div class="journal-icon-large">
+                <i class="bi bi-clipboard2-pulse"></i>
+              </div>
+              <div class="journal-info">
+                <h3><a href="#">Journal of Clinical Reviews and Case Studies</a></h3>
+                <div class="journal-issn">
+                  <span><strong>ISSN:</strong> 2793-5678 (Online)</span>
+                  <span><strong>e-ISSN:</strong> 2793-9012</span>
+                </div>
+                <div class="journal-badges">
+                  <span class="badge-custom"><i class="bi bi-check-circle-fill"></i> Peer Reviewed</span>
+                  <span class="badge-custom badge-oa"><i class="bi bi-unlock-fill"></i> Open Access</span>
+                  <span class="badge-custom badge-indexed"><i class="bi bi-bookmark-check-fill"></i> CrossRef Indexed</span>
+                  <span class="badge-custom badge-frequency"><i class="bi bi-calendar-event"></i> Monthly</span>
+                </div>
+              </div>
+            </div>
+            
+            <p class="journal-description">
+              A specialized journal for clinical case reports, case series, and comprehensive clinical reviews across all medical specialties. We provide a platform for sharing unique clinical experiences, rare conditions, innovative treatments, and evidence-based practice reviews.
+            </p>
+            
+            <div class="journal-stats">
+              <div class="stat">
+                <i class="bi bi-file-earmark-text-fill"></i>
+                <span><span class="stat-number">234</span> Articles Published</span>
+              </div>
+              <div class="stat">
+                <i class="bi bi-eye-fill"></i>
+                <span><span class="stat-number">28K+</span> Monthly Views</span>
+              </div>
+              <div class="stat">
+                <i class="bi bi-download"></i>
+                <span><span class="stat-number">14K+</span> Downloads</span>
+              </div>
+              <div class="stat">
+                <i class="bi bi-clock-fill"></i>
+                <span><span class="stat-number">35</span> Days Avg. Review</span>
+              </div>
+            </div>
+            
+            <div class="journal-actions">
+              <a href="#" class="btn-view">
+                <i class="bi bi-book"></i> View Journal
+              </a>
+              <a href="#" class="btn-outline" data-bs-toggle="modal" data-bs-target="#submitModal">
+                <i class="bi bi-upload"></i> Submit Article
+              </a>
+              <a href="#" class="btn-outline">
+                <i class="bi bi-info-circle"></i> Author Guidelines
+              </a>
+            </div>
+          </div>
+        </div>
+        
+        <!-- ==================== SIDEBAR ==================== -->
+        
+        <div class="col-lg-4">
+          <aside class="sidebar">
+            <!-- Categories Widget -->
+            <div class="sidebar-widget">
+              <h4><i class="bi bi-funnel-fill me-2"></i>Browse by Category</h4>
+              <ul class="category-list">
+                <li>
+                  <a href="#">
+                    <span><i class="bi bi-heart-pulse"></i> Medical Sciences</span>
+                    <span class="category-count">2</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="#">
+                    <span><i class="bi bi-clipboard2-pulse"></i> Clinical Research</span>
+                    <span class="category-count">2</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="#">
+                    <span><i class="bi bi-graph-up"></i> Business & Economics</span>
+                    <span class="category-count">1</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="#">
+                    <span><i class="bi bi-tree"></i> Environmental Science</span>
+                    <span class="category-count">1</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="#">
+                    <span><i class="bi bi-flower1"></i> Agricultural Research</span>
+                    <span class="category-count">1</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+            
+            <!-- Quick Links Widget -->
+            <div class="sidebar-widget">
+              <h4><i class="bi bi-lightning-charge-fill me-2"></i>Quick Links</h4>
+              <ul class="quick-links">
+                <li><a href="#" data-bs-toggle="modal" data-bs-target="#submitModal"><i class="bi bi-cloud-upload-fill"></i> Submit Manuscript</a></li>
+                <li><a href="#"><i class="bi bi-file-earmark-text"></i> Author Guidelines</a></li>
+                <li><a href="#"><i class="bi bi-credit-card"></i> Publication Fees</a></li>
+                <li><a href="#"><i class="bi bi-filetype-doc"></i> Article Templates</a></li>
+                <li><a href="#"><i class="bi bi-question-circle"></i> Author FAQ</a></li>
+                <li><a href="#"><i class="bi bi-bookmark-check"></i> Indexing Info</a></li>
+              </ul>
+            </div>
+            
+            <!-- Help Widget -->
+            <div class="sidebar-widget help-widget">
+              <h4><i class="bi bi-headset me-2"></i>Need Help?</h4>
+              <p>Have questions about our journals or the submission process? Our team is here to help you!</p>
+              <a href="#" class="btn-help">
+                <i class="bi bi-envelope-fill"></i> Contact Support
+              </a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- ==================== SUBMIT MANUSCRIPT MODAL ==================== -->
+  
+  <div class="modal fade" id="submitModal" tabindex="-1" aria-labelledby="submitModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 class="modal-title" id="submitModalLabel">
+            <i class="bi bi-cloud-upload-fill me-2"></i>Submit Your Manuscript
+          </h3>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form id="submitForm">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label for="firstName" class="form-label">First Name *</label>
+                <input type="text" class="form-control" id="firstName" required>
+              </div>
+              <div class="col-md-6">
+                <label for="lastName" class="form-label">Last Name *</label>
+                <input type="text" class="form-control" id="lastName" required>
+              </div>
+              <div class="col-md-6">
+                <label for="email" class="form-label">Email Address *</label>
+                <input type="email" class="form-control" id="email" required>
+              </div>
+              <div class="col-md-6">
+                <label for="phone" class="form-label">Phone Number</label>
+                <input type="tel" class="form-control" id="phone">
+              </div>
+              <div class="col-md-6">
+                <label for="affiliation" class="form-label">Affiliation/Institution *</label>
+                <input type="text" class="form-control" id="affiliation" required>
+              </div>
+              <div class="col-md-6">
+                <label for="country" class="form-label">Country *</label>
+                <select class="form-select" id="country" required>
+                  <option value="">Select Country</option>
+                  <option value="US">United States</option>
+                  <option value="UK">United Kingdom</option>
+                  <option value="CA">Canada</option>
+                  <option value="AU">Australia</option>
+                  <option value="IN">India</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label for="journal" class="form-label">Select Journal *</label>
+                <select class="form-select" id="journal" required>
+                  <option value="">Choose a journal...</option>
+                  <option value="psychology">Journal of Clinical Psychology and Neurology</option>
+                  <option value="environmental">Journal of Environmental Science and Agricultural Research</option>
+                  <option value="business">Journal of Business and Econometrics Studies</option>
+                  <option value="nursing">Journal of Medical and Clinical Nursing Studies</option>
+                  <option value="clinical">Journal of Clinical Reviews and Case Studies</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label for="manuscriptTitle" class="form-label">Manuscript Title *</label>
+                <input type="text" class="form-control" id="manuscriptTitle" required>
+              </div>
+              <div class="col-12">
+                <label for="abstract" class="form-label">Abstract (Brief Summary) *</label>
+                <textarea class="form-control" id="abstract" rows="4" required></textarea>
+              </div>
+              <div class="col-12">
+                <label for="manuscriptFile" class="form-label">Upload Manuscript File *</label>
+                <input type="file" class="form-control" id="manuscriptFile" accept=".doc,.docx,.pdf" required>
+                <small class="text-muted">Accepted formats: DOC, DOCX, PDF (Max 10MB)</small>
+              </div>
+              <div class="col-12">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="agreeTerms" required>
+                  <label class="form-check-label" for="agreeTerms">
+                    I agree to the <a href="#" class="text-primary">Terms & Conditions</a> and <a href="#" class="text-primary">Publication Ethics</a>
+                  </label>
+                </div>
+              </div>
+              <div class="col-12">
+                <button type="submit" class="btn btn-submit w-100">
+                  <i class="bi bi-send-fill me-2"></i>Submit Manuscript
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- ==================== FOOTER ==================== -->
+  
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="row g-4">
+          <!-- About Column -->
+          <div class="col-lg-4">
+            <div class="footer-brand">
+              <i class="bi bi-journal-text me-2"></i>OASK Publishers
+            </div>
+            <p class="footer-description">
+              Open Access Scientific Knowledge (OASK) Publishers is dedicated to advancing scholarly communication by providing a platform for high-quality, peer-reviewed research across various academic fields.
+            </p>
+            <div class="footer-social">
+              <a href="#" class="social-link" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+              <a href="#" class="social-link" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+              <a href="#" class="social-link" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+              <a href="#" class="social-link" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+              <a href="#" class="social-link" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            </div>
+          </div>
+          
+          <!-- Quick Links Column -->
+          <div class="col-6 col-lg-2">
+            <h4 class="footer-title">Quick Links</h4>
+            <ul class="footer-links">
+              <li><a href="index.html#about"><i class="bi bi-chevron-right"></i> About Us</a></li>
+              <li><a href="journals.html"><i class="bi bi-chevron-right"></i> Journals</a></li>
+              <li><a href="#editorial"><i class="bi bi-chevron-right"></i> Editorial Board</a></li>
+              <li><a href="#policies"><i class="bi bi-chevron-right"></i> Policies</a></li>
+              <li><a href="#ethics"><i class="bi bi-chevron-right"></i> Ethics</a></li>
+              <li><a href="#indexing"><i class="bi bi-chevron-right"></i> Indexing</a></li>
+            </ul>
+          </div>
+          
+          <!-- For Authors Column -->
+          <div class="col-6 col-lg-2">
+            <h4 class="footer-title">For Authors</h4>
+            <ul class="footer-links">
+              <li><a href="#" data-bs-toggle="modal" data-bs-target="#submitModal"><i class="bi bi-chevron-right"></i> Submit Manuscript</a></li>
+              <li><a href="#guidelines"><i class="bi bi-chevron-right"></i> Author Guidelines</a></li>
+              <li><a href="#fees"><i class="bi bi-chevron-right"></i> Publication Fees</a></li>
+              <li><a href="#templates"><i class="bi bi-chevron-right"></i> Article Templates</a></li>
+              <li><a href="#faq"><i class="bi bi-chevron-right"></i> Author FAQ</a></li>
+              <li><a href="#copyright"><i class="bi bi-chevron-right"></i> Copyright Policy</a></li>
+            </ul>
+          </div>
+          
+          <!-- Contact Column -->
+          <div class="col-lg-4">
+            <h4 class="footer-title">Get In Touch</h4>
+            <div class="footer-contact">
+              <div class="footer-contact-item">
+                <i class="bi bi-geo-alt-fill"></i>
+                <div>
+                  <strong>Address:</strong><br>
+                  123 Research Avenue, Science District<br>
+                  Academic City, AC 12345, USA
+                </div>
+              </div>
+              <div class="footer-contact-item">
+                <i class="bi bi-envelope-fill"></i>
+                <div>
+                  <strong>Email:</strong><br>
+                  <a href="mailto:info@oaskpublishers.com" style="color: rgba(255,255,255,0.9); text-decoration: none;">info@oaskpublishers.com</a>
+                </div>
+              </div>
+              <div class="footer-contact-item">
+                <i class="bi bi-telephone-fill"></i>
+                <div>
+                  <strong>Phone:</strong><br>
+                  +1 (234) 567-890
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <div class="container">
+        <p>&copy; 2025 OASK Publishers. All rights reserved. | 
+          <a href="#privacy">Privacy Policy</a> | 
+          <a href="#terms">Terms of Use</a> | 
+          <a href="#cookies">Cookie Policy</a> | 
+          <a href="#accessibility">Accessibility</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+  
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <!-- Custom JS -->
+  <script>
+    // Header scroll effect
+    window.addEventListener('scroll', function() {
+      const header = document.querySelector('.main-header');
+      if (window.scrollY > 50) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+    
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        const href = this.getAttribute('href');
+        if (href !== '#' && href !== '#submitModal') {
+          e.preventDefault();
+          const target = document.querySelector(href);
+          if (target) {
+            target.scrollIntoView({
+              behavior: 'smooth',
+              block: 'start'
+            });
+          }
+        }
+      });
+    });
+    
+    // Form submission
+    document.getElementById('submitForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('Thank you for your submission! Our editorial team will review your manuscript and contact you within 48 hours.');
+      bootstrap.Modal.getInstance(document.getElementById('submitModal')).hide();
+      this.reset();
+    });
+    
+    // Filter functionality
+    document.querySelector('.btn-filter').addEventListener('click', function() {
+      const category = document.getElementById('category').value;
+      const frequency = document.getElementById('frequency').value;
+      const search = document.getElementById('search').value;
+      
+      console.log('Filtering with:', { category, frequency, search });
+      alert('Filters applied! In a production site, this would filter the journal list.');
+    });
+  </script>
+</body>
+</html>
